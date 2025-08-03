@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next.js 15 Full Guide - Complete Documentation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #000;
+            text-align: center;
+            border-bottom: 3px solid #0070f3;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #0070f3;
+            border-left: 4px solid #0070f3;
+            padding-left: 15px;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #333;
+            margin-top: 30px;
+        }
+        h4 {
+            color: #666;
+            margin-top: 25px;
+        }
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .toc h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .toc ul ul {
+            padding-left: 20px;
+        }
+        .toc li {
+            margin: 8px 0;
+        }
+        .toc a {
+            text-decoration: none;
+            color: #0070f3;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+        .note {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .warning {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .example {
+            background: #f1f8e9;
+            border: 1px solid #8bc34a;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        .feature-card h4 {
+            color: #0070f3;
+            margin-top: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f5f5f5;
+            font-weight: bold;
+        }
+        .section {
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Next.js 15 Full Guide - Complete Documentation</h1>
+        
+        <div class="toc">
+            <h2>Mục lục</h2>
+            <ul>
+                <li><a href="#routing">1. Routing</a>
+                    <ul>
+                        <li><a href="#nested-routes">Nested Routes</a></li>
+                        <li><a href="#dynamic-routes">Dynamic Routes</a></li>
+                        <li><a href="#nested-dynamic-routes">Nested Dynamic Routes</a></li>
+                        <li><a href="#catch-all-segments">Catch-all Segments</a></li>
+                        <li><a href="#not-found-page">Not Found Page</a></li>
+                        <li><a href="#file-colocation">File Colocation</a></li>
+                        <li><a href="#private-folders">Private Folders</a></li>
+                        <li><a href="#route-groups">Route Groups</a></li>
+                    </ul>
+                </li>
+                <li><a href="#layouts">2. Layouts</a>
+                    <ul>
+                        <li><a href="#basic-layouts">Basic Layouts</a></li>
+                        <li><a href="#nested-layouts">Nested Layouts</a></li>
+                        <li><a href="#multiple-root-layouts">Multiple Root Layouts</a></li>
+                    </ul>
+                </li>
+                <li><a href="#metadata-navigation">3. Metadata & Navigation</a></li>
+                <li><a href="#templates-error-handling">4. Templates & Error Handling</a></li>
+                <li><a href="#advanced-routing">5. Advanced Routing</a></li>
+                <li><a href="#route-handlers">6. Route Handlers</a></li>
+                <li><a href="#middleware-rendering">7. Middleware & Rendering</a></li>
+                <li><a href="#data-fetching">8. Data Fetching</a></li>
+                <li><a href="#authentication">9. Authentication</a></li>
+                <li><a href="#deployment">10. Deployment</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="routing">
+            <h2>1. Routing</h2>
+            <p>Next.js 15 sử dụng App Router - một hệ thống routing dựa trên file system với các tính năng mới nhất của React như Server Components, Suspense và Server Actions.</p>
+            
+            <div class="note">
+                <strong>Lưu ý:</strong> App Router là kiến trúc mới thay thế cho Pages Router. Nó cung cấp hiệu suất tốt hơn và các tính năng mạnh mẽ hơn.
+            </div>
+
+            <h3 id="nested-routes">Nested Routes</h3>
+            <p>Nested routes cho phép tạo cấu trúc route phân cấp thông qua thư mục lồng nhau.</p>
+            
+            <div class="example">
+                <h4>Cấu trúc thư mục:</h4>
+                <pre><code>app/
+├── page.tsx          // Route: /
+├── about/
+│   └── page.tsx      // Route: /about
+└── blog/
+    ├── page.tsx      // Route: /blog
+    └── [slug]/
+        └── page.tsx  // Route: /blog/[slug]</code></pre>
+            </div>
+
+            <h4>Ví dụ code:</h4>
+            <pre><code>// app/blog/page.tsx
+export default function BlogPage() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Blog Posts&lt;/h1&gt;
+      &lt;p&gt;Welcome to our blog!&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// app/blog/[slug]/page.tsx
+export default function BlogPost({ params }: { params: { slug: string } }) {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Blog Post: {params.slug}&lt;/h1&gt;
+      &lt;p&gt;Content for {params.slug}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3 id="dynamic-routes">Dynamic Routes</h3>
+            <p>Dynamic routes sử dụng dấu ngoặc vuông [] để tạo route có tham số động.</p>
+
+            <div class="feature-list">
+                <div class="feature-card">
+                    <h4>Single Dynamic Segment</h4>
+                    <p><code>[id]</code> - Matches single segment</p>
+                    <p>Ví dụ: <code>/products/123</code></p>
+                </div>
+                <div class="feature-card">
+                    <h4>Multiple Dynamic Segments</h4>
+                    <p><code>[category]/[id]</code> - Multiple parameters</p>
+                    <p>Ví dụ: <code>/products/electronics/123</code></p>
+                </div>
+            </div>
+
+            <pre><code>// app/products/[id]/page.tsx
+interface ProductPageProps {
+  params: { id: string };
+  searchParams: { [key: string]: string | string[] | undefined };
+}
+
+export default function ProductPage({ params, searchParams }: ProductPageProps) {
+  const { id } = params;
+  
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Product ID: {id}&lt;/h1&gt;
+      &lt;p&gt;Search params: {JSON.stringify(searchParams)}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3 id="nested-dynamic-routes">Nested Dynamic Routes</h3>
+            <p>Kết hợp nested routes với dynamic routes để tạo cấu trúc phức tạp.</p>
+
+            <pre><code>// Cấu trúc: app/shop/[category]/[productId]/page.tsx
+interface NestedProductPageProps {
+  params: { 
+    category: string;
+    productId: string;
+  };
+}
+
+export default function NestedProductPage({ params }: NestedProductPageProps) {
+  const { category, productId } = params;
+  
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;{category} - Product {productId}&lt;/h1&gt;
+      &lt;nav&gt;
+        &lt;a href={`/shop/${category}`}&gt;Back to {category}&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3 id="catch-all-segments">Catch-all Segments</h3>
+            <p>Catch-all segments sử dụng <code>[...slug]</code> để bắt tất cả các segment còn lại.</p>
+
+            <div class="example">
+                <h4>Hai loại catch-all segments:</h4>
+                <ul>
+                    <li><code>[...slug]</code> - Bắt buộc phải có ít nhất 1 segment</li>
+                    <li><code>[[...slug]]</code> - Optional, có thể không có segment nào</li>
+                </ul>
+            </div>
+
+            <pre><code>// app/docs/[...slug]/page.tsx
+interface DocsPageProps {
+  params: { slug: string[] };
+}
+
+export default function DocsPage({ params }: DocsPageProps) {
+  const { slug } = params;
+  
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Documentation&lt;/h1&gt;
+      &lt;p&gt;Path: /{slug.join('/')}&lt;/p&gt;
+      &lt;p&gt;Segments: {slug.length}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Matches:
+// /docs/getting-started → slug: ['getting-started']
+// /docs/api/authentication → slug: ['api', 'authentication']</code></pre>
+
+            <h3 id="not-found-page">Not Found Page</h3>
+            <p>Tạo trang 404 tùy chỉnh với file <code>not-found.tsx</code>.</p>
+
+            <pre><code>// app/not-found.tsx
+import Link from 'next/link';
+
+export default function NotFound() {
+  return (
+    &lt;div style={{ textAlign: 'center', padding: '50px' }}&gt;
+      &lt;h1&gt;404 - Page Not Found&lt;/h1&gt;
+      &lt;p&gt;The page you're looking for doesn't exist.&lt;/p&gt;
+      &lt;Link href="/"&gt;
+        &lt;button&gt;Go Home&lt;/button&gt;
+      &lt;/Link&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Nested not-found page
+// app/blog/not-found.tsx
+export default function BlogNotFound() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Blog Post Not Found&lt;/h1&gt;
+      &lt;p&gt;This blog post doesn't exist.&lt;/p&gt;
+      &lt;Link href="/blog"&gt;Back to Blog&lt;/Link&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3 id="file-colocation">File Colocation</h3>
+            <p>Next.js 15 cho phép đặt các file khác nhau cùng với route files.</p>
+
+            <div class="example">
+                <h4>Cấu trúc file colocation:</h4>
+                <pre><code>app/
+├── dashboard/
+│   ├── page.tsx       // Route file
+│   ├── layout.tsx     // Layout file
+│   ├── loading.tsx    // Loading UI
+│   ├── error.tsx      // Error UI
+│   ├── not-found.tsx  // Not found UI
+│   ├── components/    // Components folder
+│   │   └── Chart.tsx
+│   ├── utils/         // Utility functions
+│   │   └── helpers.ts
+│   └── styles/        // Styles
+│       └── dashboard.css</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Quy tắc:</strong> Chỉ có files <code>page.tsx</code>, <code>layout.tsx</code>, <code>loading.tsx</code>, <code>error.tsx</code>, và <code>not-found.tsx</code> tạo routes. Các file khác được ignore.
+            </div>
+
+            <h3 id="private-folders">Private Folders</h3>
+            <p>Private folders bắt đầu với dấu gạch dưới (_) không tạo routes.</p>
+
+            <pre><code>app/
+├── _lib/              // Private folder
+│   ├── auth.ts
+│   └── database.ts
+├── _components/       // Private components
+│   ├── Header.tsx
+│   └── Footer.tsx
+├── dashboard/
+│   └── page.tsx       // Can import from _lib and _components
+└── page.tsx</code></pre>
+
+            <pre><code>// app/dashboard/page.tsx
+import { getUser } from '../_lib/auth';
+import Header from '../_components/Header';
+
+export default async function Dashboard() {
+  const user = await getUser();
+  
+  return (
+    &lt;div&gt;
+      &lt;Header /&gt;
+      &lt;h1&gt;Welcome, {user.name}!&lt;/h1&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3 id="route-groups">Route Groups</h3>
+            <p>Route groups sử dụng dấu ngoặc đơn (folder) để nhóm routes mà không ảnh hưởng đến URL structure.</p>
+
+            <div class="example">
+                <h4>Cấu trúc route groups:</h4>
+                <pre><code>app/
+├── (marketing)/
+│   ├── about/page.tsx     // URL: /about
+│   └── contact/page.tsx   // URL: /contact
+├── (shop)/
+│   ├── products/page.tsx  // URL: /products
+│   └── cart/page.tsx      // URL: /cart
+└── page.tsx               // URL: /</code></pre>
+            </div>
+
+            <h4>Use cases cho Route Groups:</h4>
+            <div class="feature-list">
+                <div class="feature-card">
+                    <h4>Organizing routes</h4>
+                    <p>Nhóm routes theo tính năng mà không ảnh hưởng URL</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Multiple layouts</h4>
+                    <p>Sử dụng layout khác nhau cho các nhóm routes</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Multiple root layouts</h4>
+                    <p>Tạo nhiều root layout trong cùng một app</p>
+                </div>
+            </div>
+
+            <pre><code>// app/(marketing)/layout.tsx
+export default function MarketingLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    &lt;div&gt;
+      &lt;nav&gt;Marketing Navigation&lt;/nav&gt;
+      {children}
+    &lt;/div&gt;
+  );
+}
+
+// app/(shop)/layout.tsx
+export default function ShopLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    &lt;div&gt;
+      &lt;nav&gt;Shop Navigation&lt;/nav&gt;
+      {children}
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="section" id="layouts">
+            <h2>2. Layouts</h2>
+            <p>Layouts là UI được share giữa nhiều pages. Chúng maintain state, tetap interactive, và không re-render khi navigation.</p>
+
+            <h3 id="basic-layouts">Basic Layouts</h3>
+            <p>Root layout là bắt buộc và wrap toàn bộ application.</p>
+
+            <pre><code>// app/layout.tsx (Root Layout)
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body&gt;
+        &lt;header&gt;
+          &lt;nav&gt;
+            &lt;a href="/"&gt;Home&lt;/a&gt;
+            &lt;a href="/about"&gt;About&lt;/a&gt;
+            &lt;a href="/contact"&gt;Contact&lt;/a&gt;
+          &lt;/nav&gt;
+        &lt;/header&gt;
+        &lt;main&gt;{children}&lt;/main&gt;
+        &lt;footer&gt;
+          &lt;p&gt;&copy; 2024 My App&lt;/p&gt;
+        &lt;/footer&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+
+            <h3 id="nested-layouts">Nested Layouts</h3>
+            <p>Nested layouts cho phép tạo layout specific cho từng route segment.</p>
+
+            <pre><code>// app/dashboard/layout.tsx
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    &lt;div className="dashboard-container"&gt;
+      &lt;aside className="sidebar"&gt;
+        &lt;nav&gt;
+          &lt;a href="/dashboard"&gt;Overview&lt;/a&gt;
+          &lt;a href="/dashboard/analytics"&gt;Analytics&lt;/a&gt;
+          &lt;a href="/dashboard/settings"&gt;Settings&lt;/a&gt;
+        &lt;/nav&gt;
+      &lt;/aside&gt;
+      &lt;div className="main-content"&gt;
+        {children}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+// app/dashboard/analytics/layout.tsx
+export default function AnalyticsLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    &lt;div&gt;
+      &lt;div className="analytics-header"&gt;
+        &lt;h1&gt;Analytics Dashboard&lt;/h1&gt;
+        &lt;div className="date-picker"&gt;
+          {/* Date picker component */}
+        &lt;/div&gt;
+      &lt;/div&gt;
+      {children}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3 id="multiple-root-layouts">Multiple Root Layouts</h3>
+            <p>Sử dụng route groups để tạo multiple root layouts.</p>
+
+            <div class="warning">
+                <strong>Chú ý:</strong> Khi sử dụng multiple root layouts, bạn phải remove top-level layout.tsx và thêm layout.tsx vào mỗi route group.
+            </div>
+
+            <pre><code>app/
+├── (marketing)/
+│   ├── layout.tsx     // Marketing root layout
+│   ├── page.tsx
+│   └── about/page.tsx
+├── (app)/
+│   ├── layout.tsx     // App root layout  
+│   ├── dashboard/page.tsx
+│   └── settings/page.tsx
+└── global.css
+
+// app/(marketing)/layout.tsx
+export default function MarketingRootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body className="marketing-theme"&gt;
+        &lt;header className="marketing-header"&gt;
+          &lt;nav&gt;Marketing Navigation&lt;/nav&gt;
+        &lt;/header&gt;
+        {children}
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}
+
+// app/(app)/layout.tsx
+export default function AppRootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body className="app-theme"&gt;
+        &lt;div className="app-container"&gt;
+          {children}
+        &lt;/div&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="section" id="metadata-navigation">
+            <h2>3. Metadata & Navigation</h2>
+
+            <h3>Routing Metadata</h3>
+            <p>Next.js 15 cung cấp Metadata API để quản lý SEO metadata.</p>
+
+            <pre><code>// app/layout.tsx
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'My App',
+  description: 'This is my awesome Next.js app',
+  keywords: ['Next.js', 'React', 'TypeScript'],
+  authors: [{ name: 'Your Name' }],
+  creator: 'Your Name',
+  openGraph: {
+    title: 'My App',
+    description: 'This is my awesome Next.js app',
+    url: 'https://myapp.com',
+    siteName: 'My App',
+    images: [
+      {
+        url: 'https://myapp.com/og-image.jpg',
+        width: 800,
+        height: 600,
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'My App',
+    description: 'This is my awesome Next.js app',
+    images: ['https://myapp.com/og-image.jpg'],
+  },
+};</code></pre>
+
+            <h3>Title Metadata</h3>
+            <p>Dynamic title generation với template.</p>
+
+            <pre><code>// app/layout.tsx
+export const metadata: Metadata = {
+  title: {
+    template: '%s | My App',
+    default: 'My App',
+  },
+};
+
+// app/blog/page.tsx
+export const metadata: Metadata = {
+  title: 'Blog', // Becomes "Blog | My App"
+};
+
+// Dynamic metadata
+export async function generateMetadata({ params }: { params: { id: string } }) {
+  const product = await fetchProduct(params.id);
+  
+  return {
+    title: product.name,
+    description: product.description,
+  };
+}</code></pre>
+
+            <h3>Linking Component Navigation</h3>
+            <p>Link component cho client-side navigation.</p>
+
+            <pre><code>import Link from 'next/link';
+
+export default function Navigation() {
+  return (
+    &lt;nav&gt;
+      &lt;Link href="/"&gt;Home&lt;/Link&gt;
+      &lt;Link href="/about"&gt;About&lt;/Link&gt;
+      &lt;Link href="/contact"&gt;Contact&lt;/Link&gt;
+      
+      {/* With custom styling */}
+      &lt;Link 
+        href="/dashboard" 
+        className="nav-link"
+        prefetch={false}
+      &gt;
+        Dashboard
+      &lt;/Link&gt;
+      
+      {/* Dynamic links */}
+      &lt;Link href={`/users/${userId}`}&gt;
+        User Profile
+      &lt;/Link&gt;
+    &lt;/nav&gt;
+  );
+}</code></pre>
+
+            <h3>Active Links</h3>
+            <p>Highlight active links sử dụng usePathname hook.</p>
+
+            <pre><code>'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { clsx } from 'clsx';
+
+export default function Navigation() {
+  const pathname = usePathname();
+  
+  const links = [
+    { name: 'Home', href: '/' },
+    { name: 'About', href: '/about' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'Contact', href: '/contact' },
+  ];
+  
+  return (
+    &lt;nav&gt;
+      {links.map((link) =&gt; (
+        &lt;Link
+          key={link.name}
+          href={link.href}
+          className={clsx(
+            'nav-link',
+            {
+              'active': pathname === link.href,
+            }
+          )}
+        &gt;
+          {link.name}
+        &lt;/Link&gt;
+      ))}
+    &lt;/nav&gt;
+  );
+}</code></pre>
+
+            <h3>params and searchParams</h3>
+            <p>Access route parameters và search parameters.</p>
+
+            <pre><code>// app/products/[category]/page.tsx
+interface ProductsPageProps {
+  params: { category: string };
+  searchParams: { [key: string]: string | string[] | undefined };
+}
+
+export default function ProductsPage({ 
+  params, 
+  searchParams 
+}: ProductsPageProps) {
+  const { category } = params;
+  const { sort, filter, page } = searchParams;
+  
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Products in {category}&lt;/h1&gt;
+      &lt;p&gt;Sort: {sort}&lt;/p&gt;
+      &lt;p&gt;Filter: {filter}&lt;/p&gt;
+      &lt;p&gt;Page: {page}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// URL: /products/electronics?sort=price&filter=brand&page=2
+// params: { category: 'electronics' }
+// searchParams: { sort: 'price', filter: 'brand', page: '2' }</code></pre>
+
+            <h3>Navigating Programmatically</h3>
+            <p>Programmatic navigation với useRouter hook.</p>
+
+            <pre><code>'use client';
+
+import { useRouter, useSearchParams } from 'next/navigation';
+
+export default function SearchForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  
+  const handleSearch = (query: string) =&gt; {
+    const params = new URLSearchParams(searchParams);
+    if (query) {
+      params.set('q', query);
+    } else {
+      params.delete('q');
+    }
+    
+    router.push(`/search?${params.toString()}`);
+  };
+  
+  const handleNavigate = () =&gt; {
+    // Navigate to different page
+    router.push('/dashboard');
+    
+    // Replace current entry
+    router.replace('/dashboard');
+    
+    // Go back
+    router.back();
+    
+    // Go forward
+    router.forward();
+    
+    // Refresh current route
+    router.refresh();
+  };
+  
+  return (
+    &lt;div&gt;
+      &lt;input 
+        type="text" 
+        onChange={(e) =&gt; handleSearch(e.target.value)}
+        placeholder="Search..."
+      /&gt;
+      &lt;button onClick={handleNavigate}&gt;Navigate&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="section" id="templates-error-handling">
+            <h2>4. Templates & Error Handling</h2>
+
+            <h3>Templates</h3>
+            <p>Templates tương tự layouts nhưng tạo instance mới cho mỗi child khi navigation.</p>
+
+            <pre><code>// app/template.tsx
+export default function Template({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;div className="template-wrapper"&gt;
+      {/* This will re-mount on every navigation */}
+      &lt;div className="animation-container"&gt;
+        {children}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Use case: Page transitions, animations
+// app/dashboard/template.tsx
+'use client';
+
+import { motion } from 'framer-motion';
+
+export default function DashboardTemplate({ 
+  children 
+}: { 
+  children: React.ReactNode 
+}) {
+  return (
+    &lt;motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      transition={{ duration: 0.3 }}
+    &gt;
+      {children}
+    &lt;/motion.div&gt;
+  );
+}</code></pre>
+
+            <h3>Loading UI</h3>
+            <p>Loading UI hiển thị instant loading states built trên React Suspense.</p>
+
+            <pre><code>// app/loading.tsx (Global loading)
+export default function Loading() {
+  return (
+    &lt;div className="loading-container"&gt;
+      &lt;div className="spinner"&gt;&lt;/div&gt;
+      &lt;p&gt;Loading...&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// app/dashboard/loading.tsx (Nested loading)
+export default function DashboardLoading() {
+  return (
+    &lt;div className="dashboard-loading"&gt;
+      &lt;div className="skeleton-header"&gt;&lt;/div&gt;
+      &lt;div className="skeleton-content"&gt;
+        &lt;div className="skeleton-card"&gt;&lt;/div&gt;
+        &lt;div className="skeleton-card"&gt;&lt;/div&gt;
+        &lt;div className="skeleton-card"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Custom loading with Suspense
+import { Suspense } from 'react';
+
+export default function Page() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My Page&lt;/h1&gt;
+      &lt;Suspense fallback={&lt;div&gt;Loading posts...&lt;/div&gt;}&gt;
+        &lt;Posts /&gt;
+      &lt;/Suspense&gt;
+      &lt;Suspense fallback={&lt;div&gt;Loading comments...&lt;/div&gt;}&gt;
+        &lt;Comments /&gt;
+      &lt;/Suspense&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3>Error Handling</h3>
+            <p>Error boundaries để handle runtime errors.</p>
+
+            <pre><code>// app/error.tsx (Global error boundary)
+'use client';
+
+export default function Error({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () =&gt; void;
+}) {
+  return (
+    &lt;div className="error-container"&gt;
+      &lt;h2&gt;Something went wrong!&lt;/h2&gt;
+      &lt;p&gt;{error.message}&lt;/p&gt;
+      &lt;button onClick={reset}&gt;Try again&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+// app/dashboard/error.tsx (Nested error boundary)
+'use client';
+
+import { useEffect } from 'react';
+
+export default function DashboardError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () =&gt; void;
+}) {
+  useEffect(() =&gt; {
+    // Log error to monitoring service
+    console.error('Dashboard error:', error);
+  }, [error]);
+
+  return (
+    &lt;div className="dashboard-error"&gt;
+      &lt;h2&gt;Dashboard Error&lt;/h2&gt;
+      &lt;p&gt;Failed to load dashboard data&lt;/p&gt;
+      &lt;details&gt;
+        &lt;summary&gt;Error details&lt;/summary&gt;
+        &lt;pre&gt;{error.message}&lt;/pre&gt;
+      &lt;/details&gt;
+      &lt;button onClick={reset}&gt;Retry&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3>Recovering from Errors</h3>
+            <p>Error recovery strategies và patterns.</p>
+
+            <pre><code>// Advanced error handling với retry logic
+'use client';
+
+import { useState, useEffect } from 'react';
+
+export default function RecoverableError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () =&gt; void;
+}) {
+  const [retryCount, setRetryCount] = useState(0);
+  const [isRetrying, setIsRetrying] = useState(false);
+
+  const handleRetry = async () =&gt; {
+    setIsRetrying(true);
+    setRetryCount(prev =&gt; prev + 1);
+    
+    // Wait a bit before retry
+    await new Promise(resolve =&gt; setTimeout(resolve, 1000));
+    
+    reset();
+    setIsRetrying(false);
+  };
+
+  return (
+    &lt;div className="recoverable-error"&gt;
+      &lt;h2&gt;Oops! Something went wrong&lt;/h2&gt;
+      &lt;p&gt;{error.message}&lt;/p&gt;
+      
+      {retryCount &lt; 3 ? (
+        &lt;button 
+          onClick={handleRetry} 
+          disabled={isRetrying}
+        &gt;
+          {isRetrying ? 'Retrying...' : `Retry (${retryCount}/3)`}
+        &lt;/button&gt;
+      ) : (
+        &lt;div&gt;
+          &lt;p&gt;Maximum retry attempts reached.&lt;/p&gt;
+          &lt;a href="/"&gt;Go to homepage&lt;/a&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3>Handling Global Errors</h3>
+            <p>Global error handling cho toàn bộ application.</p>
+
+            <pre><code>// app/global-error.tsx
+'use client';
+
+export default function GlobalError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () =&gt; void;
+}) {
+  return (
+    &lt;html&gt;
+      &lt;body&gt;
+        &lt;div className="global-error"&gt;
+          &lt;h1&gt;Application Error&lt;/h1&gt;
+          &lt;p&gt;A critical error occurred in the application.&lt;/p&gt;
+          &lt;button onClick={reset}&gt;Reset Application&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="section" id="advanced-routing">
+            <h2>5. Advanced Routing</h2>
+
+            <h3>Parallel Routes</h3>
+            <p>Parallel routes cho phép render multiple pages cùng lúc trong cùng layout.</p>
+
+            <pre><code>// Cấu trúc parallel routes
+app/
+├── layout.tsx
+├── page.tsx
+├── @analytics/
+│   ├── page.tsx
+│   └── loading.tsx
+├── @team/
+│   ├── page.tsx
+│   └── loading.tsx
+└── @user/
+    └── page.tsx
+
+// app/layout.tsx
+export default function Layout({
+  children,
+  analytics,
+  team,
+  user,
+}: {
+  children: React.ReactNode;
+  analytics: React.ReactNode;
+  team: React.ReactNode;
+  user: React.ReactNode;
+}) {
+  return (
+    &lt;div&gt;
+      &lt;div className="main-content"&gt;{children}&lt;/div&gt;
+      &lt;div className="dashboard-grid"&gt;
+        &lt;div className="analytics-section"&gt;{analytics}&lt;/div&gt;
+        &lt;div className="team-section"&gt;{team}&lt;/div&gt;
+        &lt;div className="user-section"&gt;{user}&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3>Intercepting Routes</h3>
+            <p>Intercept routes để hiển thị content từ route khác.</p>
+
+            <pre><code>// Cấu trúc intercepting routes
+app/
+├── layout.tsx
+├── page.tsx
+├── photo/
+│   └── [id]/
+│       └── page.tsx     // /photo/123
+├── @modal/
+│   └── (..)photo/
+│       └── [id]/
+│           └── page.tsx // Intercepts /photo/123
+└── modal.tsx
+
+// app/@modal/(..)photo/[id]/page.tsx
+import { Modal } from '@/components/modal';
+
+export default function PhotoModal({ 
+  params 
+}: { 
+  params: { id: string } 
+}) {
+  return (
+    &lt;Modal&gt;
+      &lt;img 
+        src={`/photos/${params.id}.jpg`} 
+        alt="Photo" 
+        className="modal-image"
+      /&gt;
+    &lt;/Modal&gt;
+  );
+}
+
+// app/layout.tsx
+export default function RootLayout({
+  children,
+  modal,
+}: {
+  children: React.ReactNode;
+  modal: React.ReactNode;
+}) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body&gt;
+        {children}
+        {modal}
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+
+            <h3>Conditional Routes</h3>
+            <p>Conditional rendering trong parallel routes.</p>
+
+            <pre><code>// app/@dashboard/page.tsx
+import { getUser } from '@/lib/auth';
+
+export default async function DashboardSlot() {
+  const user = await getUser();
+  
+  if (!user) {
+    return &lt;div&gt;Please log in to view dashboard&lt;/div&gt;;
+  }
+  
+  if (user.role !== 'admin') {
+    return &lt;div&gt;Access denied. Admin only.&lt;/div&gt;;
+  }
+  
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Admin Dashboard&lt;/h2&gt;
+      {/* Dashboard content */}
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="section" id="route-handlers">
+            <h2>6. Route Handlers</h2>
+            <p>Route Handlers cho phép tạo custom request handlers cho routes sử dụng Web APIs.</p>
+
+            <h3>GET Request</h3>
+            <pre><code>// app/api/users/route.ts
+import { NextRequest, NextResponse } from 'next/server';
+
+export async function GET(request: NextRequest) {
+  const searchParams = request.nextUrl.searchParams;
+  const page = searchParams.get('page') || '1';
+  const limit = searchParams.get('limit') || '10';
+  
+  try {
+    const users = await fetchUsers(parseInt(page), parseInt(limit));
+    
+    return NextResponse.json({
+      users,
+      pagination: {
+        page: parseInt(page),
+        limit: parseInt(limit),
+        total: users.length
+      }
+    });
+  } catch (error) {
+    return NextResponse.json(
+      { error: 'Failed to fetch users' },
+      { status: 500 }
+    );
+  }
+}</code></pre>
+
+            <h3>POST Request</h3>
+            <pre><code>// app/api/users/route.ts
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json();
+    const { name, email, age } = body;
+    
+    // Validation
+    if (!name || !email) {
+      return NextResponse.json(
+        { error: 'Name and email are required' },
+        { status: 400 }
+      );
+    }
+    
+    const newUser = await createUser({ name, email, age });
+    
+    return NextResponse.json(
+      { user: newUser, message: 'User created successfully' },
+      { status: 201 }
+    );
+  } catch (error) {
+    return NextResponse.json(
+      { error: 'Failed to create user' },
+      { status: 500 }
+    );
+  }
+}</code></pre>
+
+            <h3>Dynamic Route Handlers</h3>
+            <pre><code>// app/api/users/[id]/route.ts
+export async function GET(
+  request: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const user = await getUserById(params.id);
+    
+    if (!user) {
+      return NextResponse.json(
+        { error: 'User not found' },
+        { status: 404 }
+      );
+    }
+    
+    return NextResponse.json({ user });
+  } catch (error) {
+    return NextResponse.json(
+      { error: 'Failed to fetch user' },
+      { status: 500 }
+    );
+  }
+}</code></pre>
+
+            <h3>PATCH và DELETE Requests</h3>
+            <pre><code>// app/api/users/[id]/route.ts
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const body = await request.json();
+    const updatedUser = await updateUser(params.id, body);
+    
+    return NextResponse.json({
+      user: updatedUser,
+      message: 'User updated successfully'
+    });
+  } catch (error) {
+    return NextResponse.json(
+      { error: 'Failed to update user' },
+      { status: 500 }
+    );
+  }
+}
+
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  try {
+    await deleteUser(params.id);
+    
+    return NextResponse.json({
+      message: 'User deleted successfully'
+    });
+  } catch (error) {
+    return NextResponse.json(
+      { error: 'Failed to delete user' },
+      { status: 500 }
+    );
+  }
+}</code></pre>
+
+            <h3>Headers và Cookies</h3>
+            <pre><code>// app/api/auth/route.ts
+import { cookies } from 'next/headers';
+
+export async function POST(request: NextRequest) {
+  const body = await request.json();
+  const { username, password } = body;
+  
+  // Authentication logic
+  const token = await authenticate(username, password);
+  
+  if (!token) {
+    return NextResponse.json(
+      { error: 'Invalid credentials' },
+      { status: 401 }
+    );
+  }
+  
+  // Set cookie
+  const cookieStore = cookies();
+  cookieStore.set('auth-token', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'strict',
+    maxAge: 60 * 60 * 24 * 7 // 7 days
+  });
+  
+  // Custom headers
+  const response = NextResponse.json({
+    message: 'Authentication successful'
+  });
+  
+  response.headers.set('X-Custom-Header', 'value');
+  
+  return response;
+}</code></pre>
+
+            <h3>Caching in Route Handlers</h3>
+            <pre><code>// app/api/posts/route.ts
+export async function GET() {
+  const posts = await fetchPosts();
+  
+  return NextResponse.json(posts, {
+    headers: {
+      'Cache-Control': 'public, max-age=3600', // Cache for 1 hour
+    },
+  });
+}
+
+// Force dynamic rendering
+export const dynamic = 'force-dynamic';
+
+// Revalidate every 60 seconds
+export const revalidate = 60;
+
+// Opt out of caching
+export const fetchCache = 'force-no-store';</code></pre>
+        </div>
+
+        <div class="section" id="middleware-rendering">
+            <h2>7. Middleware & Rendering</h2>
+
+            <h3>Middleware</h3>
+            <p>Middleware runs before request completion và có thể modify response.</p>
+
+            <pre><code>// middleware.ts (root level)
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+
+export function middleware(request: NextRequest) {
+  // Authentication check
+  const token = request.cookies.get('auth-token');
+  
+  if (request.nextUrl.pathname.startsWith('/dashboard')) {
+    if (!token) {
+      return NextResponse.redirect(new URL('/login', request.url));
+    }
+  }
+  
+  // Add custom header
+  const response = NextResponse.next();
+  response.headers.set('X-Middleware', 'true');
+  
+  return response;
+}
+
+export const config = {
+  matcher: [
+    '/dashboard/:path*',
+    '/api/:path*',
+    '/((?!_next/static|_next/image|favicon.ico).*)',
+  ],
+};</code></pre>
+
+            <h3>Advanced Middleware Examples</h3>
+            <pre><code>// Geolocation-based middleware
+export function middleware(request: NextRequest) {
+  const country = request.geo?.country || 'US';
+  const city = request.geo?.city || 'Unknown';
+  
+  // Redirect based on location
+  if (country === 'CN') {
+    return NextResponse.redirect(new URL('/cn', request.url));
+  }
+  
+  // Add geo headers
+  const response = NextResponse.next();
+  response.headers.set('x-user-country', country);
+  response.headers.set('x-user-city', city);
+  
+  return response;
+}
+
+// A/B Testing middleware
+export function middleware(request: NextRequest) {
+  const bucket = request.cookies.get('bucket')?.value || 
+                 Math.random() &lt; 0.5 ? 'A' : 'B';
+  
+  const response = NextResponse.next();
+  
+  if (!request.cookies.get('bucket')) {
+    response.cookies.set('bucket', bucket);
+  }
+  
+  response.headers.set('x-bucket', bucket);
+  return response;
+}</code></pre>
+
+            <h3>Server Components vs Client Components</h3>
+            <div class="feature-list">
+                <div class="feature-card">
+                    <h4>Server Components (Default)</h4>
+                    <ul>
+                        <li>Render trên server</li>
+                        <li>Có thể fetch data trực tiếp</li>
+                        <li>Access server-only resources</li>
+                        <li>Không có interactivity</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>Client Components</h4>
+                    <ul>
+                        <li>Render trên client</li>
+                        <li>Có thể sử dụng hooks</li>
+                        <li>Handle user interactions</li>
+                        <li>Access browser APIs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <pre><code>// Server Component (default)
+async function ServerComponent() {
+  const data = await fetch('https://api.example.com/data');
+  const posts = await data.json();
+  
+  return (
+    &lt;div&gt;
+      {posts.map(post =&gt; (
+        &lt;article key={post.id}&gt;
+          &lt;h2&gt;{post.title}&lt;/h2&gt;
+          &lt;p&gt;{post.content}&lt;/p&gt;
+        &lt;/article&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+// Client Component
+'use client';
+
+import { useState, useEffect } from 'react';
+
+function ClientComponent() {
+  const [count, setCount] = useState(0);
+  
+  useEffect(() =&gt; {
+    console.log('Component mounted');
+  }, []);
+  
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+        Increment
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3>Static vs Dynamic Rendering</h3>
+            <pre><code>// Static Rendering (default)
+export default async function StaticPage() {
+  const data = await fetch('https://api.example.com/static-data');
+  return &lt;div&gt;{/* Rendered at build time */}&lt;/div&gt;;
+}
+
+// Force Dynamic Rendering
+export const dynamic = 'force-dynamic';
+
+export default async function DynamicPage() {
+  const data = await fetch('https://api.example.com/dynamic-data');
+  return &lt;div&gt;{/* Rendered on each request */}&lt;/div&gt;;
+}
+
+// generateStaticParams for static generation
+export async function generateStaticParams() {
+  const posts = await fetch('https://api.example.com/posts').then(res =&gt; res.json());
+  
+  return posts.map((post) =&gt; ({
+    slug: post.slug,
+  }));
+}
+
+export default async function Post({ params }: { params: { slug: string } }) {
+  const post = await fetch(`https://api.example.com/posts/${params.slug}`);
+  return &lt;div&gt;{/* Static page for each post */}&lt;/div&gt;;
+}</code></pre>
+
+            <h3>Streaming</h3>
+            <p>Streaming UI với Suspense boundaries.</p>
+
+            <pre><code>import { Suspense } from 'react';
+
+export default function Page() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My Page&lt;/h1&gt;
+      &lt;Suspense fallback={&lt;PostsSkeleton /&gt;}&gt;
+        &lt;Posts /&gt;
+      &lt;/Suspense&gt;
+      &lt;Suspense fallback={&lt;CommentsSkeleton /&gt;}&gt;
+        &lt;Comments /&gt;
+      &lt;/Suspense&gt;
+    &lt;/div&gt;
+  );
+}
+
+async function Posts() {
+  const posts = await fetch('https://api.example.com/posts');
+  const data = await posts.json();
+  
+  return (
+    &lt;div&gt;
+      {data.map(post =&gt; (
+        &lt;div key={post.id}&gt;{post.title}&lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="section" id="data-fetching">
+            <h2>8. Data Fetching</h2>
+
+            <h3>Server Components Data Fetching</h3>
+            <pre><code>// Direct data fetching in Server Components
+async function Posts() {
+  const response = await fetch('https://api.example.com/posts', {
+    next: { revalidate: 3600 } // Revalidate every hour
+  });
+  
+  if (!response.ok) {
+    throw new Error('Failed to fetch posts');
+  }
+  
+  const posts = await response.json();
+  
+  return (
+    &lt;div&gt;
+      {posts.map(post =&gt; (
+        &lt;article key={post.id}&gt;
+          &lt;h2&gt;{post.title}&lt;/h2&gt;
+          &lt;p&gt;{post.excerpt}&lt;/p&gt;
+        &lt;/article&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3>Client Components Data Fetching</h3>
+            <pre><code>// Client-side data fetching
+'use client';
+
+import { useState, useEffect } from 'react';
+
+interface Post {
+  id: number;
+  title: string;
+  content: string;
+}
+
+export default function ClientPosts() {
+  const [posts, setPosts] = useState&lt;Post[]&gt;([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState&lt;string | null&gt;(null);
+  
+  useEffect(() =&gt; {
+    async function fetchPosts() {
+      try {
+        const response = await fetch('/api/posts');
+        if (!response.ok) throw new Error('Failed to fetch');
+        const data = await response.json();
+        setPosts(data);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'An error occurred');
+      } finally {
+        setLoading(false);
+      }
+    }
+    
+    fetchPosts();
+  }, []);
+  
+  if (loading) return &lt;div&gt;Loading...&lt;/div&gt;;
+  if (error) return &lt;div&gt;Error: {error}&lt;/div&gt;;
+  
+  return (
+    &lt;div&gt;
+      {posts.map(post =&gt; (
+        &lt;article key={post.id}&gt;
+          &lt;h2&gt;{post.title}&lt;/h2&gt;
+          &lt;p&gt;{post.content}&lt;/p&gt;
+        &lt;/article&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3>Parallel Data Fetching</h3>
+            <pre><code>// Parallel data fetching
+async function Dashboard() {
+  // Start fetching simultaneously
+  const userPromise = fetchUser();
+  const postsPromise = fetchPosts();
+  const analyticsPromise = fetchAnalytics();
+  
+  // Wait for all to complete
+  const [user, posts, analytics] = await Promise.all([
+    userPromise,
+    postsPromise,
+    analyticsPromise
+  ]);
+  
+  return (
+    &lt;div&gt;
+      &lt;UserProfile user={user} /&gt;
+      &lt;PostsList posts={posts} /&gt;
+      &lt;Analytics data={analytics} /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3>Server Actions</h3>
+            <p>Server Actions cho data mutations từ Client Components.</p>
+
+            <pre><code>// app/actions.ts
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+
+export async function createPost(formData: FormData) {
+  const title = formData.get('title') as string;
+  const content = formData.get('content') as string;
+  
+  if (!title || !content) {
+    throw new Error('Title and content are required');
+  }
+  
+  // Save to database
+  await savePost({ title, content });
+  
+  // Revalidate the posts page
+  revalidatePath('/posts');
+  
+  // Redirect to the new post
+  redirect('/posts');
+}
+
+export async function updatePost(id: string, formData: FormData) {
+  const title = formData.get('title') as string;
+  const content = formData.get('content') as string;
+  
+  await updatePostInDB(id, { title, content });
+  revalidatePath(`/posts/${id}`);
+}
+
+export async function deletePost(id: string) {
+  await deletePostFromDB(id);
+  revalidatePath('/posts');
+}</code></pre>
+
+            <h3>Forms with Server Actions</h3>
+            <pre><code>// Client Component using Server Action
+'use client';
+
+import { createPost } from './actions';
+import { useFormStatus } from 'react-dom';
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  
+  return (
+    &lt;button type="submit" disabled={pending}&gt;
+      {pending ? 'Creating...' : 'Create Post'}
+    &lt;/button&gt;
+  );
+}
+
+export default function CreatePostForm() {
+  return (
+    &lt;form action={createPost}&gt;
+      &lt;div&gt;
+        &lt;label htmlFor="title"&gt;Title:&lt;/label&gt;
+        &lt;input 
+          type="text" 
+          id="title" 
+          name="title" 
+          required 
+        /&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;label htmlFor="content"&gt;Content:&lt;/label&gt;
+        &lt;textarea 
+          id="content" 
+          name="content" 
+          required 
+        /&gt;&lt;/textarea&gt;
+      &lt;/div&gt;
+      &lt;SubmitButton /&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+            <h3>useActionState Hook</h3>
+            <pre><code>'use client';
+
+import { useActionState } from 'react';
+import { createPost } from './actions';
+
+export default function PostForm() {
+  const [state, formAction] = useActionState(createPost, {
+    message: '',
+    errors: {},
+  });
+  
+  return (
+    &lt;form action={formAction}&gt;
+      {state.message && (
+        &lt;div className={state.errors ? 'error' : 'success'}&gt;
+          {state.message}
+        &lt;/div&gt;
+      )}
+      
+      &lt;div&gt;
+        &lt;label htmlFor="title"&gt;Title:&lt;/label&gt;
+        &lt;input 
+          type="text" 
+          id="title" 
+          name="title" 
+          required 
+        /&gt;
+        {state.errors?.title && (
+          &lt;p className="error"&gt;{state.errors.title}&lt;/p&gt;
+        )}
+      &lt;/div&gt;
+      
+      &lt;div&gt;
+        &lt;label htmlFor="content"&gt;Content:&lt;/label&gt;
+        &lt;textarea 
+          id="content" 
+          name="content" 
+          required 
+        /&gt;&lt;/textarea&gt;
+        {state.errors?.content && (
+          &lt;p className="error"&gt;{state.errors.content}&lt;/p&gt;
+        )}
+      &lt;/div&gt;
+      
+      &lt;button type="submit"&gt;Create Post&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+            <h3>Optimistic Updates</h3>
+            <pre><code>'use client';
+
+import { useOptimistic } from 'react';
+import { addTodo } from './actions';
+
+interface Todo {
+  id: string;
+  text: string;
+  completed: boolean;
+}
+
+export default function TodoList({ todos }: { todos: Todo[] }) {
+  const [optimisticTodos, addOptimisticTodo] = useOptimistic(
+    todos,
+    (state, newTodo: string) =&gt; [
+      ...state,
+      {
+        id: Math.random().toString(),
+        text: newTodo,
+        completed: false,
+      },
+    ]
+  );
+
+  const handleSubmit = async (formData: FormData) =&gt; {
+    const text = formData.get('text') as string;
+    addOptimisticTodo(text);
+    await addTodo(text);
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;form action={handleSubmit}&gt;
+        &lt;input type="text" name="text" placeholder="Add todo..." /&gt;
+        &lt;button type="submit"&gt;Add&lt;/button&gt;
+      &lt;/form&gt;
+      
+      &lt;ul&gt;
+        {optimisticTodos.map((todo) =&gt; (
+          &lt;li key={todo.id}&gt;
+            {todo.text}
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="section" id="authentication">
+            <h2>9. Authentication với Clerk</h2>
+
+            <h3>Clerk Setup</h3>
+            <p>Thiết lập Clerk authentication trong Next.js 15.</p>
+
+            <pre><code>// Installation
+npm install @clerk/nextjs
+
+// app/layout.tsx
+import { ClerkProvider } from '@clerk/nextjs';
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    &lt;ClerkProvider&gt;
+      &lt;html lang="en"&gt;
+        &lt;body&gt;{children}&lt;/body&gt;
+      &lt;/html&gt;
+    &lt;/ClerkProvider&gt;
+  );
+}
+
+// .env.local
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
+CLERK_SECRET_KEY=sk_test_...</code></pre>
+
+            <h3>Sign In and Sign Out</h3>
+            <pre><code>// app/sign-in/[[...sign-in]]/page.tsx
+import { SignIn } from '@clerk/nextjs';
+
+export default function SignInPage() {
+  return (
+    &lt;div className="sign-in-container"&gt;
+      &lt;SignIn 
+        appearance={{
+          elements: {
+            formButtonPrimary: 'bg-blue-500 hover:bg-blue-600',
+          },
+        }}
+        redirectUrl="/dashboard"
+      /&gt;
+    &lt;/div&gt;
+  );
+}
+
+// app/sign-up/[[...sign-up]]/page.tsx
+import { SignUp } from '@clerk/nextjs';
+
+export default function SignUpPage() {
+  return (
+    &lt;div className="sign-up-container"&gt;
+      &lt;SignUp redirectUrl="/dashboard" /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3>Protecting Routes</h3>
+            <pre><code>// middleware.ts
+import { authMiddleware } from '@clerk/nextjs';
+
+export default authMiddleware({
+  publicRoutes: ['/', '/about', '/contact'],
+  ignoredRoutes: ['/api/webhook'],
+});
+
+export const config = {
+  matcher: ['/((?!.+\\.[\\w]+$|_next).*)', '/', '/(api|trpc)(.*)'],
+};
+
+// app/dashboard/page.tsx
+import { auth } from '@clerk/nextjs';
+import { redirect } from 'next/navigation';
+
+export default function Dashboard() {
+  const { userId } = auth();
+  
+  if (!userId) {
+    redirect('/sign-in');
+  }
+  
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Protected Dashboard&lt;/h1&gt;
+      &lt;p&gt;Only authenticated users can see this&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3>User Data and Session</h3>
+            <pre><code>// Server Component
+import { currentUser } from '@clerk/nextjs';
+
+export default async function Profile() {
+  const user = await currentUser();
+  
+  if (!user) return &lt;div&gt;Not signed in&lt;/div&gt;;
+  
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Profile&lt;/h1&gt;
+      &lt;p&gt;Name: {user.firstName} {user.lastName}&lt;/p&gt;
+      &lt;p&gt;Email: {user.emailAddresses[0]?.emailAddress}&lt;/p&gt;
+      &lt;img src={user.imageUrl} alt="Profile" /&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Client Component
+'use client';
+
+import { useUser } from '@clerk/nextjs';
+
+export default function UserProfile() {
+  const { user, isLoaded, isSignedIn } = useUser();
+  
+  if (!isLoaded) return &lt;div&gt;Loading...&lt;/div&gt;;
+  if (!isSignedIn) return &lt;div&gt;Please sign in&lt;/div&gt;;
+  
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Welcome, {user.firstName}!&lt;/h2&gt;
+      &lt;p&gt;Member since: {user.createdAt?.toLocaleDateString()}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3>Role-Based Access Control</h3>
+            <pre><code>// lib/auth.ts
+import { auth, currentUser } from '@clerk/nextjs';
+
+export async function checkRole(role: string) {
+  const user = await currentUser();
+  
+  return user?.publicMetadata?.role === role;
+}
+
+export async function requireRole(role: string) {
+  const hasRole = await checkRole(role);
+  
+  if (!hasRole) {
+    throw new Error('Unauthorized');
+  }
+}
+
+// app/admin/page.tsx
+import { requireRole } from '@/lib/auth';
+
+export default async function AdminPage() {
+  await requireRole('admin');
+  
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Admin Dashboard&lt;/h1&gt;
+      &lt;p&gt;Only admins can access this page&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Conditional UI rendering
+'use client';
+
+import { useUser } from '@clerk/nextjs';
+
+export default function ConditionalUI() {
+  const { user } = useUser();
+  const isAdmin = user?.publicMetadata?.role === 'admin';
+  
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Dashboard&lt;/h1&gt;
+      {isAdmin && (
+        &lt;div&gt;
+          &lt;h2&gt;Admin Panel&lt;/h2&gt;
+          &lt;button&gt;Delete Users&lt;/button&gt;
+          &lt;button&gt;View Analytics&lt;/button&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+            <h3>Customizing Clerk Components</h3>
+            <pre><code>// Custom styling
+import { SignIn } from '@clerk/nextjs';
+
+export default function CustomSignIn() {
+  return (
+    &lt;SignIn
+      appearance={{
+        elements: {
+          formButtonPrimary: 
+            'bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700',
+          card: 'shadow-2xl',
+          headerTitle: 'text-2xl font-bold text-gray-800',
+          formFieldInput: 'rounded-lg border-2 border-gray-300 focus:border-blue-500',
+        },
+        variables: {
+          colorPrimary: '#3b82f6',
+          colorText: '#1f2937',
+        },
+      }}
+      redirectUrl="/dashboard"
+    /&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="section" id="deployment">
+            <h2>10. Deploying Next.js Apps</h2>
+
+            <h3>Vercel Deployment</h3>
+            <div class="example">
+                <h4>Steps for Vercel deployment:</h4>
+                <ol>
+                    <li>Push code to GitHub/GitLab/Bitbucket</li>
+                    <li>Connect repository to Vercel</li>
+                    <li>Configure environment variables</li>
+                    <li>Deploy automatically on push</li>
+                </ol>
+            </div>
+
+            <pre><code>// vercel.json
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "regions": ["sin1"],
+  "env": {
+    "DATABASE_URL": "@database-url",
+    "NEXTAUTH_SECRET": "@nextauth-secret"
+  }
+}
+
+// next.config.js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  experimental: {
+    appDir: true,
+  },
+  images: {
+    domains: ['example.com', 'cdn.example.com'],
+  },
+  async redirects() {
+    return [
+      {
+        source: '/old-page',
+        destination: '/new-page',
+        permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: '/api/:path*',
+        headers: [
+          {
+            key: 'Access-Control-Allow-Origin',
+            value: '*',
+          },
+        ],
+      },
+    ];
+  },
+};
+
+module.exports = nextConfig;</code></pre>
+
+            <h3>Docker Deployment</h3>
+            <pre><code># Dockerfile
+FROM node:18-alpine AS base
+
+# Dependencies
+FROM base AS deps
+RUN apk add --no-cache libc6-compat
+WORKDIR /app
+
+COPY package.json package-lock.json* ./
+RUN npm ci
+
+# Builder
+FROM base AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+
+ENV NEXT_TELEMETRY_DISABLED 1
+RUN npm run build
+
+# Runner
+FROM base AS runner
+WORKDIR /app
+
+ENV NODE_ENV production
+ENV NEXT_TELEMETRY_DISABLED 1
+
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
+
+COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+USER nextjs
+
+EXPOSE 3000
+
+ENV PORT 3000
+ENV HOSTNAME "0.0.0.0"
+
+CMD ["node", "server.js"]
+
+# docker-compose.yml
+version: '3.8'
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/myapp
+    depends_on:
+      - db
+  
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_DB: myapp
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:</code></pre>
+
+            <h3>Performance Optimization</h3>
+            <div class="feature-list">
+                <div class="feature-card">
+                    <h4>Image Optimization</h4>
+                    <pre><code>import Image from 'next/image';
+
+&lt;Image
+  src="/hero.jpg"
+  alt="Hero image"
+  width={800}
+  height={600}
+  priority
+  placeholder="blur"
+  blurDataURL="data:image/jpeg;base64,..."
+/&gt;</code></pre>
+                </div>
+                <div class="feature-card">
+                    <h4>Font Optimization</h4>
+                    <pre><code>import { Inter, Roboto_Mono } from 'next/font/google';
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+});
+
+const robotoMono = Roboto_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+});
+
+export default function RootLayout({ children }) {
+  return (
+    &lt;html lang="en" className={inter.className}&gt;
+      &lt;body&gt;{children}&lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+                </div>
+            </div>
+
+            <h3>Bundle Analysis</h3>
+            <pre><code>// package.json
+{
+  "scripts": {
+    "analyze": "ANALYZE=true npm run build"
+  }
+}
+
+// next.config.js
+const withBundleAnalyzer = require('@next/bundle-analyzer')({
+  enabled: process.env.ANALYZE === 'true',
+});
+
+module.exports = withBundleAnalyzer({
+  // Next.js config
+});</code></pre>
+
+            <h3>Environment Variables</h3>
+            <pre><code>// .env.local
+DATABASE_URL=postgresql://localhost:5432/myapp
+NEXTAUTH_SECRET=your-secret-key
+NEXT_PUBLIC_API_URL=https://api.example.com
+
+// .env.production
+DATABASE_URL=postgresql://prod-server:5432/myapp
+NEXTAUTH_SECRET=production-secret
+NEXT_PUBLIC_API_URL=https://api.production.com
+
+// Using in code
+export default function Page() {
+  // Public env vars (available in browser)
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+  
+  // Server-only env vars
+  const dbUrl = process.env.DATABASE_URL; // Only available server-side
+  
+  return &lt;div&gt;API URL: {apiUrl}&lt;/div&gt;;
+}</code></pre>
+
+            <div class="note">
+                <h4>Best Practices cho Production:</h4>
+                <ul>
+                    <li>Sử dụng Static Generation khi có thể</li>
+                    <li>Optimize images với Next.js Image component</li>
+                    <li>Enable gzip compression</li>
+                    <li>Set up proper caching headers</li>
+                    <li>Monitor performance với Web Vitals</li>
+                    <li>Use CDN cho static assets</li>
+                    <li>Implement proper error tracking</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Kết luận</h2>
+            <p>Next.js 15 mang đến nhiều cải tiến mạnh mẽ với App Router, Server Components, và các tính năng mới như Server Actions. Hướng dẫn này cung cấp kiến thức toàn diện để bạn có thể xây dựng ứng dụng Next.js hiện đại và hiệu quả.</p>
+            
+            <div class="feature-list">
+                <div class="feature-card">
+                    <h4>Điểm nổi bật của Next.js 15</h4>
+                    <ul>
+                        <li>App Router với file-based routing</li>
+                        <li>Server và Client Components</li>
+                        <li>Server Actions cho data mutations</li>
+                        <li>Improved performance và developer experience</li>
+                        <li>Built-in optimization cho images, fonts</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>Tài nguyên học tập</h4>
+                    <ul>
+                        <li><a href="https://nextjs.org/docs" target="_blank">Next.js Official Documentation</a></li>
+                        <li><a href="https://nextjs.org/learn" target="_blank">Next.js Learn Course</a></li>
+                        <li><a href="https://github.com/vercel/next.js" target="_blank">Next.js GitHub Repository</a></li>
+                        <li><a href="https://nextjs.org/examples" target="_blank">Next.js Examples</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #eee; color: #666;">
+            <p>Next.js 15 Full Guide - Tài liệu đầy đủ và chi tiết</p>
+            <p>Cập nhật: August 2025</p>
+        </footer>
+    </div>
+</body>
+</html>
